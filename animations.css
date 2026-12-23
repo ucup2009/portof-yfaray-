@@ -164,6 +164,111 @@
     transform: translate(-3px, -3px);
 }
 
+/* ---------- Exploded view photo ----------
+   The photo is split into numbered bands that lift apart in
+   space while the base print fades into a blueprint ghost. */
+
+.explode {
+    position: relative;
+    transform-style: preserve-3d;
+    touch-action: manipulation;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .explode {
+        cursor: crosshair;
+    }
+}
+
+.explode-base {
+    display: block;
+    width: 100%;
+    position: relative;
+    z-index: 0;
+    transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+.explode.is-exploded .explode-base {
+    opacity: 0.16;
+    filter: grayscale(1) contrast(0.9);
+}
+
+.explode-layer {
+    position: absolute;
+    left: 0;
+    top: calc(var(--ex-i, 0) * 100% / var(--ex-n, 5));
+    width: 100%;
+    height: calc(100% / var(--ex-n, 5));
+    overflow: hidden;
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 0, 0);
+    box-shadow: 0 0 0 0 #111111;
+    transition:
+        transform 0.8s cubic-bezier(0.22, 0.9, 0.3, 1) var(--ex-delay, 0ms),
+        opacity 0.4s ease var(--ex-delay, 0ms),
+        box-shadow 0.45s ease var(--ex-delay, 0ms);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}
+
+.explode-layer img {
+    position: absolute;
+    left: 0;
+    top: calc(var(--ex-i, 0) * -100%);
+    width: 100%;
+    height: calc(var(--ex-n, 5) * 100%);
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.explode.is-exploded .explode-layer {
+    opacity: 1;
+    transform: translate3d(var(--ex-x, 0px), var(--ex-y, 0px), 0) rotate(var(--ex-rot, 0deg));
+    box-shadow: 0 0 0 3px #111111;
+}
+
+.explode-tag {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    padding: 1px 6px;
+    background: #F7C600;
+    border: 2px solid #111111;
+    color: #111111;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.explode.is-exploded .explode-tag {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--ex-delay, 0ms) + 150ms);
+}
+
+/* ---------- Magnetic typography ----------
+   Letters of a [data-magnetic] heading are drawn toward the pointer
+   and spring back into place once it moves away (see magnetic-type.js). */
+
+.magnet-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.magnet-char {
+    display: inline-block;
+    will-change: transform;
+}
+
 /* ---------- Scroll reveal (JS adds/removes these) ---------- */
 .reveal {
     opacity: 0;
@@ -201,5 +306,19 @@
     .field textarea:focus {
         transform: none;
         box-shadow: none;
+    }
+
+    .explode-base {
+        transition: none;
+    }
+
+    .explode.is-exploded .explode-base {
+        opacity: 1;
+        filter: none;
+    }
+
+    .explode-layer,
+    .explode-tag {
+        transition: none;
     }
 }

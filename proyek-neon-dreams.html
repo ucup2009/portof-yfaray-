@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Neon Dreams | PortfolioSuite</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Google Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: "#F4EFE3",
+                        cream: "#FBF8F0",
+                        ink: "#111111",
+                        red: "#E03C31",
+                        blue: "#0B4EA2",
+                        yellow: "#F7C600"
+                    },
+                    fontFamily: {
+                        display: ["Archivo Black", "sans-serif"],
+                        body: ["Space Grotesk", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* Bauhaus primitives */
+        .b-grid {
+            background-image:
+                linear-gradient(to right, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(17, 17, 17, 0.06) 1px, transparent 1px);
+            background-size: 80px 80px;
+        }
+        .b-card {
+            border: 3px solid #111111;
+            background: #FBF8F0;
+        }
+        .b-card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .b-card-hover:hover {
+            transform: translate(-6px, -6px);
+            box-shadow: 8px 8px 0 0 #111111;
+        }
+        .b-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: 3px solid #111111;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .b-btn:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 6px 6px 0 0 #111111;
+        }
+        .b-btn:active {
+            transform: translate(0, 0);
+            box-shadow: none;
+        }
+        .b-label {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-size: 0.72rem;
+        }
+        .shape-triangle {
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+        }
+    </style>
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body class="bg-paper text-ink font-body antialiased selection:bg-yellow selection:text-ink overflow-x-hidden">
+
+    <!-- TopNavBar -->
+    <header class="w-full top-0 sticky z-50 bg-paper border-b-4 border-ink">
+        <nav class="flex justify-between items-center px-6 md:px-10 py-4 w-full max-w-7xl mx-auto">
+            <a href="index.html" class="flex items-center gap-3">
+                <span class="flex items-center gap-1 logo-mark" aria-hidden="true">
+                    <span class="block w-3.5 h-3.5 bg-red"></span>
+                    <span class="block w-3.5 h-3.5 bg-blue rounded-full"></span>
+                    <span class="block w-0 h-0 border-l-[7px] border-l-transparent border-r-[7px] border-r-transparent border-b-[12px] border-b-yellow"></span>
+                </span>
+                <span class="font-display text-xl md:text-2xl tracking-tight">PortfolioSuite</span>
+            </a>
+
+            <div class="hidden md:flex gap-10 items-center">
+                <a class="font-bold text-sm uppercase tracking-widest text-ink border-b-4 border-red pb-1" href="index.html#karya">Work</a>
+                <a class="font-bold text-sm uppercase tracking-widest text-ink/60 hover:text-ink transition-colors link-underline" href="about.html">About</a>
+                <a class="font-bold text-sm uppercase tracking-widest text-ink/60 hover:text-ink transition-colors link-underline" href="kontak.html">Contact</a>
+                <a href="kontak.html#form-kontak" class="b-btn bg-yellow text-ink px-5 py-2.5 text-xs">Rekrut Saya</a>
+            </div>
+
+            <button id="menu-toggle" class="md:hidden text-ink p-2 focus:outline-none" aria-label="Toggle Menu">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-paper border-b-4 border-ink px-6 py-6 flex flex-col gap-2">
+            <a class="text-ink font-bold text-base uppercase tracking-widest py-3 border-b border-ink/15" href="index.html#karya">Karya</a>
+            <a class="text-ink/70 hover:text-ink font-bold text-base uppercase tracking-widest py-3 border-b border-ink/15" href="about.html">Tentang</a>
+            <a class="text-ink/70 hover:text-ink font-bold text-base uppercase tracking-widest py-3 border-b border-ink/15" href="kontak.html">Kontak</a>
+            <a href="kontak.html#form-kontak" class="b-btn bg-yellow text-ink w-full py-3.5 text-xs mt-3">Rekrut Saya</a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-20">
+        <a href="index.html#karya" class="inline-flex items-center gap-2 b-label text-ink/60 hover:text-ink transition-colors mb-8">
+            <span class="material-symbols-outlined text-lg">arrow_back</span>
+            Kembali ke Karya
+        </a>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-16 md:mb-24">
+            <div class="lg:col-span-7 relative">
+                <div class="absolute -top-5 -left-5 w-20 h-20 bg-yellow rounded-full border-[3px] border-ink anim-float"></div>
+                <div class="relative b-card overflow-hidden shadow-[10px_10px_0_0_#111111] anim-pop d-1">
+                    <img class="w-full aspect-[4/3] object-cover" alt="Tampilan proyek Neon Dreams Photography" src="img/a.png"/>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                <p class="b-label inline-block self-start bg-yellow text-ink px-3 py-2 anim-rise d-1">Fotografi</p>
+                <h1 class="font-display uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.95] tracking-tight anim-rise d-2" data-magnetic>
+                    Neon <span class="text-blue">Dreams</span>
+                </h1>
+                <p class="text-base md:text-lg text-ink/75 font-medium anim-rise d-3">
+                    Proyek fotografi yang menangkap atmosfer kota di malam hari melalui kontras cahaya neon, komposisi berani, dan warna yang ekspresif.
+                </p>
+
+                <dl class="grid grid-cols-2 gap-4 pt-4 border-t-[3px] border-ink anim-rise d-4">
+                    <div>
+                        <dt class="b-label text-ink/50 mb-1">Kategori</dt>
+                        <dd class="font-bold">Fotografi</dd>
+                    </div>
+                    <div>
+                        <dt class="b-label text-ink/50 mb-1">Tahun</dt>
+                        <dd class="font-bold">2026</dd>
+                    </div>
+                    <div>
+                        <dt class="b-label text-ink/50 mb-1">Peran</dt>
+                        <dd class="font-bold">Fotografer &amp; Editor</dd>
+                    </div>
+                    <div>
+                        <dt class="b-label text-ink/50 mb-1">Status</dt>
+                        <dd class="font-bold">Selesai</dd>
+                    </div>
+                </dl>
+
+                <div class="flex flex-col sm:flex-row gap-4 mt-2 anim-rise d-5">
+                    <a href="kontak.html#form-kontak" class="b-btn bg-ink text-paper px-8 py-4 text-xs">Mulai Proyek Serupa</a>
+                    <a href="index.html#karya" class="b-btn bg-cream text-ink px-8 py-4 text-xs">Semua Karya</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-16 md:mb-24">
+            <div class="b-card bg-cream p-8">
+                <span class="material-symbols-outlined text-4xl text-red mb-4">photo_camera</span>
+                <h2 class="font-display uppercase text-xl mb-3">Konsep Visual</h2>
+                <p class="text-ink/70 font-medium">Menggabungkan gelapnya malam dengan pantulan warna neon untuk membangun suasana yang dramatis dan modern.</p>
+            </div>
+            <div class="b-card bg-blue text-paper p-8">
+                <span class="material-symbols-outlined text-4xl text-yellow mb-4">palette</span>
+                <h2 class="font-display uppercase text-xl mb-3">Warna &amp; Cahaya</h2>
+                <p class="text-paper/80 font-medium">Palet biru, merah, dan kuning digunakan untuk memperkuat identitas visual sekaligus mempertahankan kontras.</p>
+            </div>
+            <div class="b-card bg-yellow p-8">
+                <span class="material-symbols-outlined text-4xl mb-4">tune</span>
+                <h2 class="font-display uppercase text-xl mb-3">Hasil Akhir</h2>
+                <p class="text-ink/75 font-medium">Rangkaian karya siap pakai untuk portofolio, kampanye media sosial, dan materi promosi kreatif.</p>
+            </div>
+        </section>
+
+        <section class="b-card bg-ink text-paper p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+                <p class="b-label text-paper/60 mb-2">Proyek Berikutnya</p>
+                <h2 class="font-display uppercase text-2xl md:text-3xl">Dashboard Lab — Green Horizon</h2>
+            </div>
+            <a href="proyek-green-horizon.html" class="b-btn bg-yellow text-ink px-8 py-4 text-xs whitespace-nowrap">
+                Lihat Proyek
+                <span class="material-symbols-outlined text-lg">arrow_forward</span>
+            </a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-paper border-t-4 border-ink">
+        <div class="flex flex-col md:flex-row justify-between items-center px-6 md:px-10 py-10 w-full max-w-7xl mx-auto gap-6 text-center md:text-left">
+            <div class="flex items-center gap-3">
+                <span class="flex items-center gap-1" aria-hidden="true">
+                    <span class="block w-3 h-3 bg-red"></span>
+                    <span class="block w-3 h-3 bg-blue rounded-full"></span>
+                    <span class="block w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[10px] border-b-yellow"></span>
+                </span>
+                <div class="font-display text-xl">PortfolioSuite</div>
+            </div>
+            <div class="flex flex-col md:flex-row gap-4 md:gap-8 items-center text-ink/70 font-bold text-xs uppercase tracking-widest">
+                <div class="flex flex-wrap justify-center gap-4 md:gap-8">
+                    <a class="hover:text-red transition-colors" href="index.html#karya">Karya</a>
+                    <a class="hover:text-red transition-colors" href="about.html">Tentang</a>
+                    <a class="hover:text-red transition-colors" href="kontak.html">Kontak</a>
+                    <a class="hover:text-red transition-colors" href="https://www.linkedin.com/in/yusuf-aray-b66869401/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a class="hover:text-red transition-colors" href="https://www.instagram.com/yf20_309/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a class="hover:text-red transition-colors" href="https://github.com/ucup2009" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+                <span class="text-ink/50">© 2026 PortfolioSuite. Hak cipta dilindungi undang-undang.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (menuToggle && mobileMenu) {
+            menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+            document.addEventListener('click', (e) => {
+                if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+    <script src="magnetic-type.js"></script>
+</body>
+</html>

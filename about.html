@@ -124,10 +124,10 @@
             </a>
 
             <div class="hidden md:flex gap-10 items-center">
-                <a class="font-bold text-sm uppercase tracking-widest text-ink/60 hover:text-ink transition-colors link-underline" href="index.html">Work</a>
+                <a class="font-bold text-sm uppercase tracking-widest text-ink/60 hover:text-ink transition-colors link-underline" href="index.html#karya">Work</a>
                 <a class="font-bold text-sm uppercase tracking-widest text-ink border-b-4 border-red pb-1" href="about.html">About</a>
                 <a class="font-bold text-sm uppercase tracking-widest text-ink/60 hover:text-ink transition-colors link-underline" href="kontak.html">Contact</a>
-                <a href="kontak.html" class="b-btn bg-yellow text-ink px-5 py-2.5 text-xs">Hire Me</a>
+                <a href="kontak.html#form-kontak" class="b-btn bg-yellow text-ink px-5 py-2.5 text-xs">Hire Me</a>
             </div>
 
             <button id="menu-toggle" class="md:hidden text-ink p-2 focus:outline-none" aria-label="Toggle Menu">
@@ -136,10 +136,10 @@
         </nav>
 
         <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-paper border-b-4 border-ink px-6 py-6 flex flex-col gap-2">
-            <a class="text-ink/70 hover:text-ink font-bold text-base uppercase tracking-widest py-3 border-b border-ink/15" href="index.html">Work</a>
+            <a class="text-ink/70 hover:text-ink font-bold text-base uppercase tracking-widest py-3 border-b border-ink/15" href="index.html#karya">Work</a>
             <a class="text-ink font-bold text-base uppercase tracking-widest py-3 border-b border-ink/15" href="about.html">About</a>
             <a class="text-ink/70 hover:text-ink font-bold text-base uppercase tracking-widest py-3 border-b border-ink/15" href="kontak.html">Contact</a>
-            <a href="kontak.html" class="b-btn bg-yellow text-ink w-full py-3.5 text-xs mt-3">Hire Me</a>
+            <a href="kontak.html#form-kontak" class="b-btn bg-yellow text-ink w-full py-3.5 text-xs mt-3">Hire Me</a>
         </div>
     </header>
 
@@ -152,8 +152,10 @@
                 <div class="absolute -bottom-8 -right-6 w-24 h-24 md:w-32 md:h-32 bg-blue shape-triangle anim-drift"></div>
                 <div class="absolute top-1/3 -right-8 w-12 h-24 bg-red hidden md:block anim-pulse"></div>
 
-                <div class="relative b-card overflow-hidden shadow-[10px_10px_0_0_#111111] anim-pop d-2">
-                    <img class="w-full aspect-[4/5] object-cover" alt="A vibrant and professional portrait of a web developer in a brightly lit studio." src="img/IMG_9522.JPG"/>
+                <div class="relative b-card overflow-visible shadow-[10px_10px_0_0_#111111] anim-pop d-2">
+                    <div class="explode" data-explode>
+                        <img class="explode-base w-full aspect-[4/5] object-cover" alt="A vibrant and professional portrait of a web developer in a brightly lit studio." src="img/IMG_9522.JPG"/>
+                    </div>
                 </div>
 
                 <div class="absolute -bottom-5 -right-2 md:-bottom-6 md:-right-6 w-20 h-20 md:w-28 md:h-28 bg-red border-[3px] border-ink flex items-center justify-center anim-swing">
@@ -163,7 +165,7 @@
 
             <div class="lg:col-span-7 flex flex-col gap-6 mt-10 lg:mt-0">
                 <p class="b-label inline-block self-start bg-blue text-paper px-3 py-2 anim-rise d-1">Halo! Saya Developer Anda</p>
-                <h1 class="font-display uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.95] tracking-tight anim-rise d-2">
+                <h1 class="font-display uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.95] tracking-tight anim-rise d-2" data-magnetic>
                     Membangun Web <span class="text-blue">Berkinerja Tinggi</span> &amp; <span class="bg-yellow px-2 inline-block">Terstruktur</span>.
                 </h1>
                 <div class="max-w-xl space-y-4 text-ink/75 font-medium text-base md:text-lg anim-rise d-3">
@@ -176,13 +178,13 @@
                 </div>
                 <div class="flex flex-col sm:flex-row gap-4 mt-2 anim-rise d-4">
                     <a href="index.html#karya" class="b-btn bg-ink text-paper px-8 py-4 text-xs w-full sm:w-auto">Lihat Proyek Saya</a>
-                    <a href="#" class="b-btn bg-cream text-ink px-8 py-4 text-xs w-full sm:w-auto">Unduh CV</a>
+                    <a href="cv.html" class="b-btn bg-cream text-ink px-8 py-4 text-xs w-full sm:w-auto">Lihat CV</a>
                 </div>
             </div>
         </section>
 
         <!-- SEKSI KEAHLIAN UTAMA (WEB DEVELOPER) -->
-        <section class="mb-20 md:mb-28">
+        <section id="keahlian" class="mb-20 md:mb-28 scroll-mt-24">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4 border-b-4 border-ink pb-6 reveal">
                 <div>
                     <p class="b-label text-ink/50 mb-3">01 — Skills</p>
@@ -246,7 +248,7 @@
                 <p class="b-label text-paper/60">Mari Bekerja Sama</p>
                 <h2 class="font-display uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.95]">Mari <span class="text-yellow">Berkolaborasi</span>!</h2>
                 <p class="text-paper/75 text-base md:text-lg max-w-lg font-medium">Punya proyek web yang ingin diwujudkan? Mari kita buat sistem yang tangguh dan handal bersama.</p>
-                <a class="b-btn bg-yellow text-ink px-10 py-4 text-xs mt-2" href="kontak.html">Hubungi Saya Sekarang</a>
+                <a class="b-btn bg-yellow text-ink px-10 py-4 text-xs mt-2" href="kontak.html#form-kontak">Hubungi Saya Sekarang</a>
             </div>
         </section>
     </main>
@@ -263,12 +265,14 @@
             </div>
             <div class="flex flex-col items-center md:items-end gap-3 w-full md:w-auto">
                 <div class="flex flex-wrap justify-center gap-4 md:gap-8">
-                    <a class="text-ink/70 hover:text-red transition-colors font-bold text-xs uppercase tracking-widest" href="#">Privacy</a>
-                    <a class="text-ink/70 hover:text-red transition-colors font-bold text-xs uppercase tracking-widest" href="#">Terms</a>
-                    <a class="text-ink/70 hover:text-red transition-colors font-bold text-xs uppercase tracking-widest" href="#">GitHub</a>
-                    <a class="text-ink/70 hover:text-red transition-colors font-bold text-xs uppercase tracking-widest" href="#">LinkedIn</a>
+                    <a class="text-ink/70 hover:text-red transition-colors font-bold text-xs uppercase tracking-widest" href="index.html#karya">Karya</a>
+                    <a class="text-ink/70 hover:text-red transition-colors font-bold text-xs uppercase tracking-widest" href="about.html">Tentang</a>
+                    <a class="text-ink/70 hover:text-red transition-colors font-bold text-xs uppercase tracking-widest" href="kontak.html">Kontak</a>
+                    <a class="text-ink/70 hover:text-red transition-colors font-bold text-xs uppercase tracking-widest" href="https://www.linkedin.com/in/yusuf-aray-b66869401/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a class="text-ink/70 hover:text-red transition-colors font-bold text-xs uppercase tracking-widest" href="https://www.instagram.com/yf20_309/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a class="text-ink/70 hover:text-red transition-colors font-bold text-xs uppercase tracking-widest" href="https://github.com/ucup2009" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
-                <p class="text-ink/50 text-xs text-center md:text-right">© 2024 PortfolioSuite. All rights reserved.</p>
+                <p class="text-ink/50 text-xs text-center md:text-right">© 2026 PortfolioSuite. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -308,5 +312,7 @@
             });
         });
     </script>
+    <script src="explode-view.js"></script>
+    <script src="magnetic-type.js"></script>
 </body>
 </html>
